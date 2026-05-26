@@ -11,8 +11,7 @@ public protocol ThrowingPropertyWrapper<Success, Failure> {
   /// Wrap a value or an error.
   @inlinable init(catching: @autoclosure () throws(Failure) -> Success)
 
-  /// The `get` accessor for the wrapped value.
-  @inlinable func get() throws(Failure) -> Success
+  @inlinable var value: Success { get throws(Failure) }
 
   /// The `set` accessor for the wrapped value.
   ///
@@ -25,13 +24,15 @@ public protocol ThrowingPropertyWrapper<Success, Failure> {
 public extension ThrowingPropertyWrapper {
   /// Modify a wrapped value.
   /// - Parameters:
-  ///   - defaultValue: An unmodified value, when `get()` `throw`s.
+  ///   - defaultValue: An unmodified value, when `value` `throw`s.
   ///   - combine: Use the wrapped value to create another value of the same type as `defaultValue`.
-  @inlinable func reduce<Transformed, Error: Swift.Error>(
+  @inlinable func reduce<Transformed, Error>(
     _ defaultValue: Transformed,
     _ combine: (_ errorValue: Transformed, _ wrappedValue: Success) throws(Error) -> Transformed
   ) throws(Error) -> Transformed {
-    do { return try combine(defaultValue, get()) }
+    let value: Success
+    do { value = try self.value  }
     catch { return defaultValue }
+    return try combine(defaultValue, value)
   }
 }

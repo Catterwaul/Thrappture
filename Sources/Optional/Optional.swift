@@ -4,11 +4,10 @@ extension Optional: ThrowingPropertyWrapper {
     self = try? value()
   }
   
-  /// The `get` accessor for the wrapped value.
-  @inlinable public func get() throws(Nil) -> Wrapped {
-    switch self {
-    case let wrapped?: return wrapped
-    case nil: throw nil as Nil
+  @inlinable public var value: Wrapped {
+    get throws(Nil) {
+      guard let self else { throw nil as Nil }
+      return self
     }
   }
 

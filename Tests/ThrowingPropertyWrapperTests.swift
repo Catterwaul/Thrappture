@@ -9,13 +9,13 @@ struct ThrowingPropertyWrapperTests {
       let value = "🪕"
       var wrapper = Wrapper(catching: value)
       let failure = ResultOptional<String>.nil
-      wrapper.set(try failure.get())
-      #expect(throws: nil as String?.Nil, performing: wrapper.get)
+      wrapper.set(try failure.value)
+      #expect(throws: nil as String?.Nil) { try wrapper.value }
       var success = "🎻"
-      try? success = wrapper.get()
+      try? success = wrapper.value
       #expect(success == "🎻")
       wrapper.set(value)
-      try? success = wrapper.get()
+      try? success = wrapper.value
       #expect(success == value)
     }
     test(Optional.self)

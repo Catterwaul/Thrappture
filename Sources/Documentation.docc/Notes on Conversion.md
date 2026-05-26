@@ -41,7 +41,7 @@ if let optional { value = optional }
 That is not terrible, but `Result` offers better.
 
 ```swift
-try? value = result.get() 
+try? value = result.get()
 ```
 
-This package [adds `get` to `Optional`](<doc:Swift/Optional/get()>), allowing for the same syntax that `Result` offers.    
+This package [adds `value` to `Optional`](<doc:Swift/Optional/value>), allowing for the same syntax that `Result` offers.    
