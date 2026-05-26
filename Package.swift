@@ -1,4 +1,4 @@
-// swift-tools-version: 6.1
+// swift-tools-version: 6.3
 
 import Foundation // for String.capitalized
 import PackageDescription
@@ -18,10 +18,7 @@ var modules: [Module] {
       target: .testTarget(
         name: .LibraryName.suffixed("Tests")
       ),
-      internalDependencyNames: [.libraryName],
-      externalDependencies: [
-        .Catterwaul.hmError
-      ]
+      internalDependencyNames: [.libraryName]
     )
   ]
 }

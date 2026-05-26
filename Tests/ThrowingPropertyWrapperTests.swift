@@ -3,14 +3,14 @@ import Thrappture
 
 struct ThrowingPropertyWrapperTests {
   @Test func accessors() throws {
-    func test<Wrapper: ThrowingPropertyWrapper<String, any Error>>(
+    func test<Wrapper: ThrowingPropertyWrapper<String, String?.Nil>>(
       _: Wrapper.Type
     ) {
       let value = "🪕"
       var wrapper = Wrapper(catching: value)
       let failure = ResultOptional<String>.nil
       wrapper.set(try failure.get())
-      #expect(throws: String?.Nil.self, performing: wrapper.get)
+      #expect(throws: nil as String?.Nil, performing: wrapper.get)
       var success = "🎻"
       try? success = wrapper.get()
       #expect(success == "🎻")

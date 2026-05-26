@@ -1,15 +1,6 @@
 {
-  "originHash" : "1229634c5bcdc38f3ca1eeb37754f82c5bfbcfa920cc6cab3d407c0b456eba99",
+  "originHash" : "c3f46d5ad40c20abd61f8bae05563c720d90cf09fa3fdebd89ae987f5af39d1b",
   "pins" : [
-    {
-      "identity" : "hemiprocnemystaceaerror",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/Catterwaul/HemiprocneMystaceaError",
-      "state" : {
-        "branch" : "main",
-        "revision" : "e9e65c64c21afb32b5b9ad60a7094bcf0e413a83"
-      }
-    },
     {
       "identity" : "swift-docc-plugin",
       "kind" : "remoteSourceControl",
