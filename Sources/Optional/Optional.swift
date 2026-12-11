@@ -6,7 +6,7 @@ extension Optional: ThrowingPropertyWrapper {
   
   @inlinable public var value: Wrapped {
     get throws(Nil) {
-      guard let self else { throw nil as Nil }
+      guard let self else { throw nil }
       return self
     }
   }
